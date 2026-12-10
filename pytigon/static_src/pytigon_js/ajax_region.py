@@ -66,6 +66,9 @@ def data_type(data_or_html):
             meta_list = Array.prototype.slice.call(
                 data_or_html.querySelectorAll("meta")
             )
+            if data_or_html.matches("meta"):
+                meta_list.push(data_or_html)
+                
             for pos in meta_list:
                 if pos.hasAttribute("name"):
                     if pos.getAttribute("name").upper() == "RETURN":

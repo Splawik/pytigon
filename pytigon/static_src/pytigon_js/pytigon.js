@@ -1957,6 +1957,9 @@ data_type = function flx_data_type (data_or_html) {
             }
         } else {
             meta_list = Array.prototype.slice.call(data_or_html.querySelectorAll("meta"));
+            if (_pyfunc_truthy(data_or_html.matches("meta"))) {
+                meta_list.push(data_or_html);
+            }
             stub1_seq = meta_list;
             if ((typeof stub1_seq === "object") && (!Array.isArray(stub1_seq))) { stub1_seq = Object.keys(stub1_seq);}
             for (stub2_itr = 0; stub2_itr < stub1_seq.length; stub2_itr += 1) {
