@@ -2351,4 +2351,8 @@ def show_context(context):
     :return: The string representation of the template context.
     :rtype: str
     """
+    for key, value in context.flatten().items():
+        print("key: ", key)
+        print("value: ", value)
+        print("")
     return str(context)
