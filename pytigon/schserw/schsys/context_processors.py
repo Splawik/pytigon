@@ -95,9 +95,7 @@ MOBILE_USER_AGENTS = (
     "nintendo,webtv,playstation"
 ).split(",")
 
-_MOBILE_USER_AGENTS_RE = re.compile(
-    "|".join(re.escape(ua) for ua in MOBILE_USER_AGENTS if ua)
-)
+_MOBILE_USER_AGENTS_RE = re.compile("|".join(re.escape(ua) for ua in MOBILE_USER_AGENTS if ua))
 
 
 def test_mobile(request):
@@ -182,9 +180,7 @@ def client_type(request, standard=None):
 
 
 def browser_type(request, standard=None):
-    themes = (
-        settings.THEMES if hasattr(settings, "THEMES") else ["auto", "auto", "auto"]
-    )
+    themes = settings.THEMES if hasattr(settings, "THEMES") else ["auto", "auto", "auto"]
 
     if standard if standard is not None else standard_web_browser(request):
         if test_mobile(request):
@@ -250,9 +246,7 @@ if PermWrapper:
 def _extract_path_info(request):
     r = urlparse(request.path)
     rr = r.path.split("/")
-    last_fragment = (
-        (rr[-1] if rr[-1] else rr[-2] if len(rr) > 1 else "") if len(rr) > 0 else r.path
-    )
+    last_fragment = (rr[-1] if rr[-1] else rr[-2] if len(rr) > 1 else "") if len(rr) > 0 else r.path
     return r, rr, last_fragment
 
 
@@ -309,9 +303,7 @@ def _extract_project_info(request):
 
 
 def _extract_browser_info(request, standard=None):
-    lng = (
-        request.LANGUAGE_CODE[:2].lower() if hasattr(request, "LANGUAGE_CODE") else "en"
-    )
+    lng = request.LANGUAGE_CODE[:2].lower() if hasattr(request, "LANGUAGE_CODE") else "en"
     b_type = browser_type(request, standard)
     c_type = client_type(request, standard)
     x = b_type.split("_")
@@ -349,9 +341,7 @@ def sch_standard(request):
 
     form_state = _extract_form_state(request, last_fragment)
     view_state = _extract_view_state(request, rr)
-    show_form = (
-        form_state["form_edit"] or form_state["form_delete"] or form_state["form_info"]
-    )
+    show_form = form_state["form_edit"] or form_state["form_delete"] or form_state["form_info"]
 
     url_base, app_path = _extract_url_info(rr)
     url_app_base, prj = _extract_project_info(request)
@@ -397,6 +387,7 @@ def sch_standard(request):
         "fragment": get_fragment(request) if standard else "",
         "extra_param": request.GET.get("extra_param", ""),
         "datetime": datetime,
+        "licensed_product": True if settings.LICENSE else False,
     }
     if hasattr(request, "session") and "client_param" in request.session:
         # client_param is attacker-influenced: it is built from the raw

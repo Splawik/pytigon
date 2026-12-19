@@ -1,6 +1,6 @@
 % extends "page.html"
 
 %% body
-    % with show_form=True
+    % with show_form=True form_edit=1
         {{ block.super }}
         
