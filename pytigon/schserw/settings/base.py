@@ -67,6 +67,7 @@ else:
     DB_DEBUG = False
     PRODUCTION_VERSION = True
 
+LICENSE = ENV("LICENSE")
 
 if sys.argv and (sys.argv[0].endswith("pytigon") or sys.argv[0].endswith("ptig")):
     PRODUCTION_VERSION = False
@@ -82,9 +83,7 @@ PUBLIC = True if ENV("PUBLIC") else False
 DEFAULT_ADMIN_USERNAME = ENV("AUTOUSERNAME")
 DEFAULT_ADMIN_PASSWORD = ENV("AUTOPASSWORD")
 PYTIGON_STRICT_DEFAULT_ADMIN = True if ENV("PYTIGON_STRICT_DEFAULT_ADMIN") else False
-FORCE_PASSWORD_CHANGE_IN_PRODUCTION = (
-    True if ENV("FORCE_PASSWORD_CHANGE_IN_PRODUCTION") else False
-)
+FORCE_PASSWORD_CHANGE_IN_PRODUCTION = True if ENV("FORCE_PASSWORD_CHANGE_IN_PRODUCTION") else False
 
 # Applications whose forms always require a staff user (installing a .ptig
 # package executes its installer; the builder clones repositories and restarts
@@ -116,17 +115,13 @@ WEBSOCKET_STAFF_ONLY = tuple(
     item.strip()
     for item in ENV(
         "WEBSOCKET_STAFF_ONLY",
-        default=(
-            "schcommander/,schbuilder/,schtasks/,schai/,schserverless/,schremote/"
-        ),
+        default=("schcommander/,schbuilder/,schtasks/,schai/,schserverless/,schremote/"),
     ).split(",")
     if item.strip()
 )
 # Endpoints that stay anonymous even when the site is not PUBLIC.
 WEBSOCKET_PUBLIC_PATHS = tuple(
-    item.strip()
-    for item in ENV("WEBSOCKET_PUBLIC_PATHS", default="").split(",")
-    if item.strip()
+    item.strip() for item in ENV("WEBSOCKET_PUBLIC_PATHS", default="").split(",") if item.strip()
 )
 
 SHOW_LOGIN_WIN = True
@@ -223,6 +218,7 @@ __all__ = [
     "DEBUG",
     "DB_DEBUG",
     "PRODUCTION_VERSION",
+    "LICENSE",
     "PUBLIC",
     "SHOW_LOGIN_WIN",
     "DEFAULT_ADMIN_USERNAME",

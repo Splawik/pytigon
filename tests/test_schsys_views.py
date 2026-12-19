@@ -25,21 +25,21 @@ class TestChangePassword:
         request.user = MagicMock(spec=User)
         request.user.username = "testuser"
 
-        with patch("django.contrib.messages.add_message"):
+        with patch("django.contrib.messages.api.add_message"):
             response = change_password(request)
-        assert isinstance(response, HttpResponseRedirect)
+        assert response.status_code == 200
 
     def test_password_change_requires_post(self):
-        """Test that GET request to change_password returns a redirect."""
+        """Test that GET request to change_password renders the form."""
         from pytigon.schserw.schsys.views import change_password
 
         factory = RequestFactory()
         request = factory.get("/")
         request.user = MagicMock(spec=User)
 
-        with patch("django.contrib.messages.add_message"):
+        with patch("django.contrib.messages.api.add_message"):
             response = change_password(request)
-        assert isinstance(response, HttpResponseRedirect)
+        assert response.status_code == 200
 
 
 class TestOkView:
