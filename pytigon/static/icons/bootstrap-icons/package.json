@@ -76,7 +76,7 @@
     "picocolors": "^1.1.1",
     "svg-sprite": "^3.0.0-rc3",
     "svgo": "^3.3.4",
-    "vnu-jar": "25.11.3"
+    "vnu-jar": "26.12.22"
   },
   "allowScripts": {
     "ttf2woff2@5.0.0": true
